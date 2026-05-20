@@ -1,44 +1,40 @@
 import { useState } from 'react'
+import { BrowserRouter, Route, Routes, Link, Outlet } from 'react-router-dom'
 
-function App() {
-  const [item, setItem] = useState("")
-  const [itemList, setList] = useState([])
-  const [num, setNum] = useState(1)
-
-  function increment(){
-    setNum(num=>num + 1)
-  }
-  function addItem(){
-    if(item.trim() === '') return
-    setList(itemList => [...itemList,{ id: num, name : item, done : false}])
-    increment()
-    setItem('')
-  }
-  function deleteElement(itemId){
-    setList(item => item.filter(value=> value.id !== itemId))
-  }
-  function done(itemId){
-    setList(item => item.map(items => items.id === itemId ? {...items, done : !items.done} : items))
-  }
-
-  return (
+function Home(){
+  return <h1>home page!</h1>
+}
+function About(){
+  return <h1>About page!</h1>
+}
+function Contact(){
+  return(
     <>
-      <input 
-        type="text" 
-        value={item}
-        onChange={e=>setItem(e.target.value)}
-       />
-        <button onClick={addItem}>submit</button>
-        {
-          itemList.map((item, index, arr)=>(
-            <>
-              <p style={{color : item.done ? 'green' : 'red'}}>{item.id} {item.name}</p>
-              <button onClick={()=>deleteElement(item.id)}>delete</button>
-              <button onClick={()=>done(item.id)} className='doneBtn'>{item.done ? 'undone' : 'done'}</button>
-            </>
-          ))
-        }
+      <h1>Products</h1>
+      <Link to='/contact/cars'>Cars</Link>
+      <Outlet/>
     </>
+  )
+}
+function Cars(){
+  return <h1>asdasd</h1>
+}
+function App() {
+  return (
+    <BrowserRouter>
+        <nav>
+          <Link to="/">Home</Link> | {" "}
+          <Link to="/about">About</Link> | {" "}
+          <Link to="/contact">Contact</Link>
+        </nav>
+        <Routes>
+            <Route path="/" element={<Home/>}/>
+            <Route path="/about" element={<About/>}/>
+            <Route path="/contact" element={<Contact/>}>
+                <Route path='cars' element={<Cars/>}/>
+            </Route>
+        </Routes>
+    </BrowserRouter>
   )
 }
 
